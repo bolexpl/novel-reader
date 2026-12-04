@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    compileSdk = 34
+    compileSdk 37
 
     defaultConfig {
         applicationId "com.example.novelreader"
@@ -47,6 +47,7 @@ android {
         }
     }
     namespace 'com.example.novelreader'
+    compileSdkMinor 1
 }
 
 dependencies {

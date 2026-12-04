@@ -239,7 +239,7 @@ private fun TitleDetailCover(novel: Novel) {
             modifier = Modifier
                 .width(130.dp)
                 .clickable { /* TODO click to zoom */ },
-            previewPlaceholder = R.drawable.novel_no_cover,
+            previewPlaceholder = painterResource(R.drawable.novel_no_cover),
             component = rememberImageComponent {
                 +ShimmerPlugin(
                     Shimmer.Flash(
