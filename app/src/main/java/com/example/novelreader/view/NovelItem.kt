@@ -30,6 +30,7 @@ import com.example.novelreader.database.model.Novel
 import com.skydoves.landscapist.ImageOptions
 import com.skydoves.landscapist.components.rememberImageComponent
 import com.skydoves.landscapist.glide.GlideImage
+import com.skydoves.landscapist.placeholder.shimmer.Shimmer
 import com.skydoves.landscapist.placeholder.shimmer.ShimmerPlugin
 
 @Composable
@@ -70,17 +71,19 @@ fun NovelItem(
     ) {
 
         GlideImage(
-            imageModel = novel.coverUrl,
+            imageModel = { novel.coverUrl },
             imageOptions = ImageOptions(
                 contentScale = ContentScale.FillWidth,
                 alignment = Alignment.Center
             ),
             modifier = Modifier.width(60.dp),
-            previewPlaceholder = R.drawable.novel_no_cover,
+            previewPlaceholder = painterResource(R.drawable.novel_no_cover),
             component = rememberImageComponent {
                 +ShimmerPlugin(
-                    baseColor = Color.DarkGray,
-                    highlightColor = Color.LightGray
+                    Shimmer.Flash(
+                        baseColor = Color.White,
+                        highlightColor = Color.LightGray,
+                    )
                 )
             },
             failure = {

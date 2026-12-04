@@ -16,6 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Color.Companion
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -42,6 +43,7 @@ import com.google.accompanist.swiperefresh.rememberSwipeRefreshState
 import com.skydoves.landscapist.ImageOptions
 import com.skydoves.landscapist.components.rememberImageComponent
 import com.skydoves.landscapist.glide.GlideImage
+import com.skydoves.landscapist.placeholder.shimmer.Shimmer
 import com.skydoves.landscapist.placeholder.shimmer.ShimmerPlugin
 import kotlinx.coroutines.delay
 import org.jsoup.Jsoup
@@ -226,8 +228,10 @@ private fun TitleDetailCover(novel: Novel) {
     } else {
         GlideImage(
             imageModel =
-            if (novel.coverName.isBlank()) novel.coverUrl
-            else ImageUtility.getCoverPath(novel.title, context),
+                {
+                    if (novel.coverName.isBlank()) novel.coverUrl
+                    else ImageUtility.getCoverPath(novel.title, context)
+                },
             imageOptions = ImageOptions(
                 contentScale = ContentScale.FillWidth,
                 alignment = Alignment.Center
@@ -235,11 +239,13 @@ private fun TitleDetailCover(novel: Novel) {
             modifier = Modifier
                 .width(130.dp)
                 .clickable { /* TODO click to zoom */ },
-            previewPlaceholder = R.drawable.novel_no_cover,
+            previewPlaceholder = painterResource(R.drawable.novel_no_cover),
             component = rememberImageComponent {
                 +ShimmerPlugin(
-                    baseColor = Color.DarkGray,
-                    highlightColor = Color.LightGray
+                    Shimmer.Flash(
+                        baseColor = Color.White,
+                        highlightColor = Color.LightGray,
+                    )
                 )
             },
             failure = {
